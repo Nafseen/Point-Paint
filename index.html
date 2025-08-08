@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Point&Paint</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1640029074/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1620248252/drawing_utils.js"></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="header">
+        <h1>Point&Paint</h1>
+        <div class="controls">
+          <button id="startBtn" class="btn primary">Start Camera</button>
+          <button id="stopBtn" class="btn secondary" style="display: none">
+            Stop Camera
+          </button>
+          <button id="fullscreenBtn" class="btn secondary">Fullscreen</button>
+          <button id="clearBtn" class="btn secondary">Clear Canvas</button>
+          <button id="saveBtn" class="btn secondary">Save Drawing</button>
+          <button id="debugBtn" class="btn secondary">Debug Mode</button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Camera Feed -->
+        <div class="camera-section">
+          <div class="camera-container">
+            <video id="video" autoplay muted></video>
+            <canvas id="handCanvas" class="hand-overlay"></canvas>
+          </div>
+          <div class="camera-info">
+            <ul>
+              <li>Position your hand in front of the camera</li>
+              <li>Use index finger to draw</li>
+              <li>Thumb up = change color, Thumb down = change brush size</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Drawing Canvas -->
+        <div class="canvas-section">
+          <canvas id="drawingCanvas" class="drawing-canvas"></canvas>
+          <div class="canvas-overlay">
+            <div class="status-indicator" id="statusIndicator">
+              <span class="status-text">Ready to draw</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="tool-group">
+          <label>Brush Size:</label>
+          <input
+            type="range"
+            id="brushSize"
+            min="1"
+            max="50"
+            value="10"
+            class="slider"
+          />
+          <span id="brushSizeValue">10</span>
+        </div>
+
+        <div class="tool-group">
+          <label>Colors:</label>
+          <div class="color-palette">
+            <button
+              class="color-btn active"
+              data-color="#000000"
+              style="background-color: #000000"
+            ></button>
+            <button
+              class="color-btn"
+              data-color="#ff0000"
+              style="background-color: #ff0000"
+            ></button>
+            <button
+              class="color-btn"
+              data-color="#00ff00"
+              style="background-color: #00ff00"
+            ></button>
+            <button
+              class="color-btn"
+              data-color="#0000ff"
+              style="background-color: #0000ff"
+            ></button>
+            <button
+              class="color-btn"
+              data-color="#ffff00"
+              style="background-color: #ffff00"
+            ></button>
+            <button
+              class="color-btn"
+              data-color="#ff00ff"
+              style="background-color: #ff00ff"
+            ></button>
+            <button
+              class="color-btn"
+              data-color="#00ffff"
+              style="background-color: #00ffff"
+            ></button>
+            <button
+              class="color-btn"
+              data-color="#ffffff"
+              style="background-color: #ffffff; border: 1px solid #ccc"
+            ></button>
+            <input
+              type="color"
+              id="customColor"
+              class="color-picker"
+              value="#000000"
+              title="Custom Color"
+            />
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <label>Tools:</label>
+          <button class="tool-btn active" data-tool="draw">Draw</button>
+          <button class="tool-btn" data-tool="eraser">Eraser</button>
+        </div>
+      </div>
+
+      <!-- Fullscreen Overlay -->
+      <div
+        id="fullscreenOverlay"
+        class="fullscreen-overlay"
+        style="display: none"
+      >
+        <div class="fullscreen-container">
+          <video id="fullscreenVideo" autoplay muted></video>
+          <canvas
+            id="fullscreenCanvas"
+            class="fullscreen-drawing-canvas"
+          ></canvas>
+          <div class="fullscreen-controls">
+            <button id="exitFullscreenBtn" class="btn primary">
+              Exit Fullscreen
+            </button>
+            <button id="clearFullscreenBtn" class="btn secondary">Clear</button>
+            <button id="saveFullscreenBtn" class="btn secondary">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hand Tracking Info -->
+      <div class="hand-info">
+        <div class="info-card">
+          <h3>Hand Tracking Status</h3>
+          <div id="handStatus">No hand detected</div>
+          <div id="fingerInfo">Finger positions will appear here</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
